@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REST Countries Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="top-bar">
+        <p class="title">Where in the world?</p>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-toggle__icon">
+            <i class="fa-solid fa-moon icon-moon"></i>
+            <i class="fa-solid fa-sun icon-sun"></i>
+          </span>
+          <span class="theme-toggle__label" id="theme-label">Dark Mode</span>
+        </button>
+    </header>
+    
+
+    <main class="main">
+      <section class="controls">
+        <div class="search-bar">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search for a country..."
+            aria-label="Search for a country"
+          />
+          <button class="search-icon"><i class="fa fa-search" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="filter">
+          <select id="region-filter" aria-label="Filter by region">
+            <option value="">Filter by Region</option>
+            <option value="Africa">Africa</option>
+            <option value="Americas">Americas</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="countries-grid" class="countries-grid" aria-live="polite">
+        <!-- Country cards will be injected here -->
+
+      </section>
+
+      <section id="detail-view" class="detail hidden" aria-live="polite">
+        <button id="back-button" class="back-button">
+          ← Back
+        </button>
+        <div class="detail__content">
+          <div class="detail__flag-wrapper">
+            <img id="detail-flag" alt="Country flag" />
+          </div>
+          <div class="detail__info">
+            <h2 id="detail-name" class="detail__name"></h2>
+            <div class="detail__columns">
+              <ul class="detail__list">
+                <li><strong>Native Name:</strong> <span id="detail-native-name"></span></li>
+                <li><strong>Population:</strong> <span id="detail-population"></span></li>
+                <li><strong>Region:</strong> <span id="detail-region"></span></li>
+                <li><strong>Sub Region:</strong> <span id="detail-subregion"></span></li>
+                <li><strong>Capital:</strong> <span id="detail-capital"></span></li>
+              </ul>
+              <ul class="detail__list">
+                <li><strong>Top Level Domain:</strong> <span id="detail-tld"></span></li>
+                <li><strong>Currencies:</strong> <span id="detail-currencies"></span></li>
+                <li><strong>Languages:</strong> <span id="detail-languages"></span></li>
+              </ul>
+            </div>
+
+            <div class="detail__borders">
+              <strong>Border Countries:</strong>
+              <div id="detail-borders" class="detail__borders-list">
+                <!-- Border country buttons injected here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="country-card-template">
+      <article class="country-card">
+        <button class="country-card__inner" type="button">
+          <div class="country-card__flag-wrapper">
+            <img class="country-card__flag" alt="Country flag" loading="lazy" />
+          </div>
+          <div class="country-card__body">
+            <h2 class="country-card__name"></h2>
+            <p><strong>Population:</strong> <span class="country-card__population"></span></p>
+            <p><strong>Region:</strong> <span class="country-card__region"></span></p>
+            <p><strong>Capital:</strong> <span class="country-card__capital"></span></p>
+          </div>
+        </button>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
+
+
+
